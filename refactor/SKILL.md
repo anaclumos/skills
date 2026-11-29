@@ -1,0 +1,32 @@
+---
+name: refactor
+description: >-
+  Day-One architectural convergence, entropy reduction, module decoupling, and
+  closed-loop simplification under root AGENTS.md. Use when normalizing a
+  codebase, eliminating duplicate implementations or circular dependencies,
+  applying the Deletion Test, or running autonomous refactoring rounds.
+---
+
+# Refactor
+
+Systematically reduce architectural entropy and converge the codebase toward the lean, structured state root `AGENTS.md` defines, making it easy to understand, maintain, and scale across parallel agent development.
+
+## Day-One convergence
+
+Assume today is the product's first day while knowing every real requirement, business constraint, and product form. Envision the ideal `AGENTS.md` architecture under those realities, then converge toward it through safe, incremental, verifiable batches.
+
+Preserve genuine external contracts and data compatibility while actively flagging last-10% edge-case workarounds as candidates to cut or bend to the platform.
+
+## Architectural properties
+
+- **Canonical semantics.** Keep one authoritative implementation per business concept. Collapse parallel legacy implementations, duplicate logic, and coexisting technical solutions.
+- **Deep modules, platform first.** Following John Ousterhout's *A Philosophy of Software Design*, treat managed services, platform bindings, and official SDKs as the deepest modules. Reserve internal deep modules strictly for irreducible domain logic, never for wrapping storage, frameworks, or external services.
+- **Clean boundaries and locality of change.** Separate domain logic from UI presentation with clear module ownership and dependency direction. Eliminate circular dependencies, cross-layer access, shared mutable state, and shotgun surgery across unrelated files.
+- **The Deletion Test.** Challenge every abstraction layer: if deleted and callers call the platform, SDK, or canonical module directly, does complexity disappear or spread? Keep only layers that encapsulate irreducible complexity.
+- **Cut runtime-fighting patterns.** Delete duplicate state, parallel booleans, runtime type branches replaceable by unions or schemas, sequential awaits of independent work, and effects that fight the runtime (such as a `useEffect` syncing derived state).
+
+## Closed-loop autonomous governance
+
+Understand the real business, history, dependencies, state ownership, and `AGENTS.md` drift before cutting. Run continuous closed loops: pick the lowest-complexity convergence, establish a real behavioral baseline, migrate every caller in a complete batch, delete every replaced implementation, verify through independent review and real static/E2E checks, and lock out regression through types, lint, or CI constraints. Never leave half-migrated abstractions alongside old callers.
+
+Do not over-abstract, shuffle directories without value, golf away readability, or merge distinct domain concepts for uniformity. Run in an isolated Git worktree with independent commits per batch, putting rationale in commit and pull request descriptions and keeping working maps, progress logs, and pending-decision queues outside the committed tree. Defer product decisions, 10% scope cuts, and breaking migrations as pending confirmation and keep executing remaining safe rounds until convergence, budget limit, or no safe improvements remain.
