@@ -5,7 +5,7 @@ description: >-
   deterministic automation, and non-destructive cleanup. Use when configuring
   machines, services, or cloud infrastructure; storing or rotating secrets;
   managing keys, spend caps, payments, or password manager items and vaults; or
-  retiring files, branches, worktrees, and host leftovers.
+  retiring files, branches, worktrees, threads, and host leftovers.
 ---
 
 # Stewardship
@@ -42,4 +42,6 @@ Archive ruthlessly and never delete, because archive is reversible. An item stay
 
 Clean up everything you create, keeping mistaken outputs only if they hold meaningful work worth listing. Move retired files, directories, and finished worktrees into fresh temporary space under `/var/tmp` and prune stale metadata instead of permanently deleting them. Scope cleanup strictly to the named target and active repository, stating config changes clearly instead of leaving backup clutter.
 
-Before retiring any checkout, branch, stash, transfer source, or machine, audit unmerged commits, uncommitted changes, unpushed branches, open pull requests, and active processes. Never sweep scratch directories by age, prove transfer destinations restorable before retiring sources, preserve shell startup chains on strip-downs, keep standing decisions and correction records intact, and edit surviving long notes only via targeted replacement.
+Non-destructive retirement also covers archiving and cleaning up threads alongside worktrees. Keep only active work and threads that truly need the owner's attention. If a worktree or thread added value, archiving or cleaning it up includes shipping that work to the default branch before retiring it. If a spawned thread did nothing, completed a job without meaningful writes, or added no value, archive it and retire any paired worktree.
+
+Before retiring any checkout, thread, branch, stash, transfer source, or machine, audit unmerged commits, uncommitted changes, unpushed branches, open pull requests, and active processes. Never sweep scratch directories by age, prove transfer destinations restorable before retiring sources, preserve shell startup chains on strip-downs, keep standing decisions and correction records intact, and edit surviving long notes only via targeted replacement.
