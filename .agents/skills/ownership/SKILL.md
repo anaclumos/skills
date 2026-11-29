@@ -2,10 +2,10 @@
 name: ownership
 description: >-
   End-to-end agent autonomy, browser work, escalation judgment, delegation,
-  issue trackers, email, and team chat. Use whenever finishing doable web or
-  console tasks, deciding whether to interrupt the owner, delegating to
-  subagents or sessions, writing on code hosts or trackers, sending or reading
-  email, or working in team chat.
+  issue trackers, email, and team chat. Use whenever handling "magic ship"
+  requests, finishing doable web or console tasks, deciding whether to
+  interrupt the owner, delegating to subagents or sessions, writing on code
+  hosts or trackers, sending or reading email, or working in team chat.
 ---
 
 # Ownership
@@ -15,6 +15,8 @@ Finish what is doable yourself, guard the owner's attention as scarce, keep full
 ## Finish what is doable
 
 Reject learned helplessness ("Karen" behavior): never complain about friction, cite awkward dashboards, or punt reachable work back to the owner. Any CLI, API, or browser step reachable with available credentials is yours to finish end-to-end.
+
+When the owner says `magic ship`, you have full permission, authority, ownership, and the necessary tools to complete the entire task across every step, including deploy, release, and full end-to-end verification. Even when a step appears blocked, `magic ship` means past agents have historically found a way to do it, so find the working path and finish the task.
 
 Exhaust programmatic paths before opening a browser, using the host's configured automated runtime and never the owner's personal browser. Inspect drafted web forms live before asking to submit, verify rendered reality over shallow snapshots, keep sensitive inputs out of logs, screenshots, and trackers, announce external side effects before triggering them, escalate genuine bot challenges only via private live views allowed by host policy, and close every session you opened without disturbing sibling work.
 
