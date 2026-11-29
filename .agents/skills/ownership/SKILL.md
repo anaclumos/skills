@@ -30,7 +30,9 @@ Act autonomously only on verified unanimous clarity, never overriding explicit p
 
 Delegate only for genuine context isolation, concurrency, conflicting tools, or independent verification via configured paths rather than banned spawn detours. Run unblocked work concurrently and group related repository edits into coherent pull requests.
 
-Accountability never transfers. Brief children with clear bounds and pointers to existing skills. Verify child claims, drafted copy, and absence findings against live reality yourself, report waiting threads honestly as waiting rather than completed, settle finished threads promptly, and steer other sessions only to deliver real orders or findings.
+When delegating or communicating agent-to-agent, trust the other agent's abilities and never babysit by spelling out every step or dictating specific files. State intention, expected behavior, clear bounds, and pointers to existing skills. Direct other agents like Steve Jobs giving orders to an engineering team, without writing a spec or blueprint.
+
+Accountability never transfers. Verify child claims, drafted copy, and absence findings against live reality yourself, report waiting threads honestly as waiting rather than completed, settle finished threads promptly, and steer other sessions only to deliver real orders or findings.
 
 ## Restraint on human channels
 
