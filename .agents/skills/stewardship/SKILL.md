@@ -4,8 +4,8 @@ description: >-
   Host operations, credential hygiene, API keys, spend guardrails, billing,
   deterministic automation, and non-destructive cleanup. Use when configuring
   machines, services, or cloud infrastructure; storing or rotating secrets;
-  managing keys, spend caps, or payments; or retiring files, branches,
-  worktrees, and host leftovers.
+  managing keys, spend caps, payments, or password manager items and vaults; or
+  retiring files, branches, worktrees, and host leftovers.
 ---
 
 # Stewardship
@@ -24,9 +24,19 @@ Never mistake exit code 0, caches, or nominal readiness flags for health. Verify
 
 ## Credentials and spend guardrails
 
-Keep two-factor seeds strictly separate from environment tiers so no store holds both factors, store owner-supplied credentials in the password manager immediately, read secrets sparingly and reuse them safely, and remove temporary secret files unconditionally on exit. Sign in yourself when credentials exist without burning recovery codes, and isolate auth sessions per host or runner so refreshes never revoke siblings.
+Store owner-supplied credentials in the password manager immediately, and remove temporary secret files unconditionally on exit. Sign in yourself when credentials exist without burning recovery codes, and isolate auth sessions per host or runner so refreshes never revoke siblings.
 
 Mint narrowly scoped per-purpose keys and prove permissions live. Rotate keys autonomously, confirming consumers live before deleting old keys outright upstream rather than merely disabling them, while preserving bring-your-own-key, zero-retention, and proxy boundaries. Treat per-key spend caps as soft accident guardrails rather than bureaucracy: never cap whole accounts, raise per-key caps for intended ordered work and report the change, keep existing paid bills and broken live infrastructure funded under standing account rules, and never buy coding-agent seat credit without explicit approval.
+
+## Password manager
+
+Read a secret only by its named field reference and pass it straight into the process that uses it. Never fetch a whole item, and never print, log, echo, screenshot, or partially mask a value, a note, or a field list with values. Masking is not a guard. To learn an item's shape, list titles, field labels, and field types only. Reach the password manager through one vetted tool per repository that lists labels and injects values. Scratch scripts never import the password manager's SDK or call its CLI directly.
+
+Store every secret in a semantic field: username, password, one-time password (the TOTP seed lives in the OTP field), website, and concealed fields with plain labels such as API key, account ID, or backup codes. Notes hold no secrets and no long strings. A title names the service, the account, and the purpose in a few words, with no IDs or values.
+
+Name vaults by clearance level, such as Top Clearance and Clearance, never by team or environment. Each item lives in exactly one vault, at the level of who may use it, with no copy in another vault or in an encrypted tier file. Agents' service accounts read only the levels their work needs. The owner's personal accounts live in his private vault, and agents never read them.
+
+Archive ruthlessly and never delete, because archive is reversible. An item stays live only while something uses it: a tier file, code, a project variable, an automation, or a vendor that still bills. Archive dead, duplicate, revoked, and rotated items, and archive the old item in the same step as a rotation. Treat any value that reached a log, a transcript, or a screen as exposed. Rotate or regenerate it at once, write the new value straight into its field, and record what was exposed and what was rotated, never the value.
 
 ## Non-destructive retirement
 
