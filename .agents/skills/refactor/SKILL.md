@@ -2,9 +2,10 @@
 name: refactor
 description: >-
   Day-One architectural convergence, entropy reduction, module decoupling, and
-  closed-loop simplification under root AGENTS.md. Use when normalizing a
-  codebase, eliminating duplicate implementations or circular dependencies,
-  applying the Deletion Test, or running autonomous refactoring rounds.
+  batched issue filing or closed-loop simplification under root AGENTS.md. Use
+  when auditing or normalizing a codebase, filing refactoring issues,
+  eliminating duplicate implementations or circular dependencies, applying the
+  Deletion Test, or running autonomous refactoring rounds.
 ---
 
 # Refactor
@@ -25,8 +26,12 @@ Preserve genuine external contracts and data compatibility while actively flaggi
 - **The Deletion Test.** Challenge every abstraction layer: if deleted and callers call the platform, SDK, or canonical module directly, does complexity disappear or spread? Keep only layers that encapsulate irreducible complexity.
 - **Cut runtime-fighting patterns.** Delete duplicate state, parallel booleans, runtime type branches replaceable by unions or schemas, sequential awaits of independent work, and effects that fight the runtime (such as a `useEffect` syncing derived state).
 
+## Issue mode by default
+
+Default to issue mode unless explicitly asked to edit code. Understand the real business, history, dependencies, state ownership, and `AGENTS.md` drift first, then group similar items into coherent, independently verifiable batches. File one overarching issue covering the overall convergence scope, batch order, and any pending product decisions, 10% scope cuts, or breaking migrations, and file each batch as a sub-issue under it. Stop after filing without changing the repository unless asked to execute.
+
 ## Closed-loop autonomous governance
 
-Understand the real business, history, dependencies, state ownership, and `AGENTS.md` drift before cutting. Run continuous closed loops: pick the lowest-complexity convergence, establish a real behavioral baseline, migrate every caller in a complete batch, delete every replaced implementation, verify through independent review and real static/E2E checks, and lock out regression through types, lint, or CI constraints. Never leave half-migrated abstractions alongside old callers.
+When asked to execute refactoring directly or work through filed batches, run continuous closed loops: pick the lowest-complexity convergence, establish a real behavioral baseline, migrate every caller in a complete batch, delete every replaced implementation, verify through independent review and real static/E2E checks, and lock out regression through types, lint, or CI constraints. Never leave half-migrated abstractions alongside old callers.
 
 Do not over-abstract, shuffle directories without value, golf away readability, or merge distinct domain concepts for uniformity. Run in an isolated Git worktree with independent commits per batch, putting rationale in commit and pull request descriptions and keeping working maps, progress logs, and pending-decision queues outside the committed tree. Defer product decisions, 10% scope cuts, and breaking migrations as pending confirmation and keep executing remaining safe rounds until convergence, budget limit, or no safe improvements remain.
