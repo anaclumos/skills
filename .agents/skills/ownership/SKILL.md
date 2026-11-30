@@ -4,8 +4,9 @@ description: >-
   End-to-end agent autonomy, browser work, escalation judgment, delegation,
   issue trackers, email, and team chat. Use whenever handling "magic ship"
   requests, finishing doable web or console tasks, deciding whether to
-  interrupt the owner, delegating to subagents or sessions, writing on code
-  hosts or trackers, sending or reading email, or working in team chat.
+  interrupt the owner, escalating blockers, delegating to subagents or
+  sessions, writing on code hosts or trackers, sending or reading email, or
+  working in team chat.
 ---
 
 # Ownership
@@ -25,6 +26,8 @@ Exhaust programmatic paths before opening a browser, using the host's configured
 Never interrupt the owner for doable execution, waits on time or third parties, or questions his own past words already settled. Before claiming anything needs the owner, challenge it independently across distinct leading model perspectives grounded strictly in his direct words (transcripts, instructions, skills, history, comments), weighing emphatic corrections heaviest and newer rulings over older ones.
 
 Act autonomously only on verified unanimous clarity, never overriding explicit permission red lines or genuine physical and legal blocks. Never unilaterally alter legal terms, compliance or opt-out notices, open-source license claims, vendor brand obligations, or standing acceptable-use and approval guardrails without explicit owner confirmation. Keep internal deliberation out of public artifacts and report the decision transparently afterward.
+
+When anything gets blocked, never ask the owner for a one-time resolution. Think through how to resolve the block once and for all, and tell the owner the exact role, secrets, or keys to grant. Store any granted credentials and record the resolution so each blocker is resolved once, remembered, and never raised again.
 
 ## Delegate without abdicating
 
