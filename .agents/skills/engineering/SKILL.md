@@ -37,7 +37,7 @@ Single-pass diff-only reviews miss wrong premises and unnecessary scope. Require
 - **Lens 1 (Direction and Necessity):** Challenge whether the change is the right direction, whether it needs to be built at all, whether a paid service, native platform feature, static asset, or canonical module already covers 90%, whether it passes the Deletion Test, and whether it aligns with root `AGENTS.md` and these skills. Never assume a pull request should exist.
 - **Lens 2 (Deep Code and Invariants):** Audit every changed line and surrounding call site for correctness bugs, concurrency and transaction races, silent truncation, security and tenant boundary leaks, contract and schema drift, and convention violations.
 
-Deliver one decisive review with grounded file-and-line evidence and zero rubber-stamping. Address every blocking direction or code finding before merge, and rerun both lenses if the redesign shifts architecture or scope.
+Deliver one decisive review with grounded file-and-line evidence and zero rubber-stamping. Run both lenses in a single round per pull request: after their reports, whatever the verdict, fix or answer every finding and merge at a green head with no re-review and no new round for a redesign or base move, stating in the pull request description when a fix changes the design rather than patching it.
 
 ## Ship and verify live
 
