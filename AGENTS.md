@@ -1,6 +1,6 @@
 # Engineering Philosophy & Agent Constitution
 
-These rules codify Sunghyun Cho's engineering direction, patterns, and coding philosophy. Apply them uniformly across every repository unless a repository states an explicit, approved exception. (TypeScript specifics in §§2–3 apply to JS/TS code; other languages apply the same principles idiomatically.)
+This file lives in `anaclumos/skills` and pairs with its synced skills to codify Sunghyun Cho's engineering direction, patterns, and coding philosophy. Follow this philosophy uniformly across every repository unless a repository states an explicit, approved exception. (TypeScript specifics in §§2–3 apply to JS/TS code; other languages apply the same principles idiomatically.)
 
 **Amending this file:** Any edit to this file requires explicit owner confirmation. Ask for it as a clear, separate question — never bury or bundle it inside a list of decisions, a batch approval, or a general change summary.
 
@@ -39,6 +39,8 @@ These rules codify Sunghyun Cho's engineering direction, patterns, and coding ph
 - **One strict lint gate, zero global opt-outs.** Keep formatting and type-aware linting on one strict repo-wide preset with zero globally disabled rules; fix code instead of suppressing diagnostics or accumulating per-file overrides, and justify any unavoidable single-file exception in the PR description.
 - **Clean, official, unpatched supply chain.** Add only official, maintained packages, never patch dependencies, enforce a minimum release-age cooldown and zero high/critical advisories, avoid zero-advisory lockfile churn while deleting debt dependencies instead of bumping them, evolve public wire contracts and published SDKs additively across independently deployed services, and prune unused files, exports, and dependencies.
 - **Verify real builds and ship cleanly.** Orchestrate builds through one package-owned DAG, run native deploy dry runs and verify clean schema/codegen output in CI on commit-SHA-pinned Actions and scoped secret environments, prove behavior with development-tier E2E and visual/blind checks instead of post-hoc mocked or white-box unit and property suites (never exporting internals, keeping dead code alive via tests, or running timing benchmarks in static CI), require two independent adversarial reviewers on models from a different company than the authoring model reconsidering from first principles of this file and the synced skills across both direction/necessity and deep code/invariants before merge, rebase or rely on Merge Queue rather than pushing back-merges, and merge only at a green head.
+- **Update memory and task trackers often.** Keep persistent agent/user memory current with standing rules and intentions only; record specific task updates and status updates in task trackers (such as Linear), never in persistent memory.
+- **Protect privacy — do not cause Streisand effects.** Keep personal and non-public information out of public artifacts and channels, and handle privacy quietly so protective or cleanup actions never draw extra attention to what should remain private. Before any outbound write, verify which account should be used and confirm it exposes no additional detail beyond what previous interactions have already revealed.
 
 ## 5. Stack Examples
 
