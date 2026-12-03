@@ -24,6 +24,8 @@ Keep telemetry separate from product data stores, honor tenant boundaries and em
 
 Route product model calls through the project's gateway, prove relied-on model behavior with a live call on the production route, and size compute by real unit economics.
 
+Structure LLM outputs and tool contracts for autoregressive decoding: place each schema field before fields that depend on it, model required-but-absent fields as required and `.nullable()` rather than `.optional()` (some providers silently omit optional keys), keep `maxLength`, array maximums, and open record maps out of model-filled schemas (enforcing caps in prompts and code), and write tool errors that name the concrete alternative call rather than stating a bare constraint. Read [stack and vendor gotchas](references/stack-and-vendors.md) before building on or debugging runtimes, build tools, model providers, or hosted services.
+
 ## Concurrency, consistency, and resilience
 
 Design concurrent, distributed, and stateful paths so every operation terminates cleanly, preserves ordering where correctness demands it, and isolates optional failures without violating root `AGENTS.md`.
@@ -41,6 +43,15 @@ Guard against vacuously true passes in tests, CI gates, authorization, and polic
 
 Challenge every product change with one independent black-box edge-case round, proving each check catches regressions in CI and fixing genuine flaws in the application rather than weakening verification.
 
+Run every check at the cheapest tier that genuinely proves the real user or caller contract without mocking away the system under test (preferring development-tier end-to-end and visual checks for integrated product behavior per `AGENTS.md` §4, and using pure-logic or DOM tiers only where they prove a self-contained contract honestly), asserting observable behavior rather than code existence, exact copy, or self-referential snapshots. Never auto-generate tests via hooks or CI. Never derive a test's delete target from `os.homedir()`, `HOME`, `XDG_*`, or `process.cwd()`; delete only the temporary directory explicitly created and recorded by the test, because a throwing `beforeEach` still runs `afterEach`. Read [testing gotchas](references/testing.md) before writing or debugging Playwright, Vitest, Bun, process, or timezone specs.
+
+Execute the black-box edge-case round in four steps:
+
+1. Once the pull request is open, spawn one independent strong-model child to write roughly ten black-box edge-case tests covering mainstream changed behavior from expected behavior alone.
+2. Commit each test paired with an inverted copy that must fail, proving non-vacuous detection from a CI run that actually executed it.
+3. Fix genuine application defects in the app rather than weakening tests, and record pre-existing base failures explicitly.
+4. Keep only tests that caught a defect or cover an otherwise-untested main path (never discarding a test before it executes cleanly past compile and lint), and summarize the kept tests and final-head results in the pull request description.
+
 ## Two-lens adversarial review
 
 Single-pass diff-only reviews miss wrong premises and unnecessary scope. Require two independent adversarial reviewers running models from a different company than the authoring model (or distinct providers when no authoring model is recorded), each reconsidering the change from first principles of root `AGENTS.md` and these skills:
@@ -55,3 +66,5 @@ Deliver one decisive review with grounded file-and-line evidence and zero rubber
 Scale proof to risk: product, CLI, persistence, and UI changes need live behavioral, visual, and edge-case proof; infrastructure changes need live-environment proof; pure prose needs neither. Wire live platform registrations, webhooks, and typed tier profiles alongside the code using them. Treat tokens and machine hours as money: run changed-scope checks only, and full CI once at the final head. Respect hooks and uncommitted work, keep personal tooling out of shared trees, and open draft pull requests with `Author model:` attribution.
 
 Drive pull requests to green autonomously from real CI logs, answering review threads with `<model name> (<effort level>): `. Verify file-disjoint batches locally on an unpushed merged tree before queuing, and isolate risky shared-core changes. Confirm the live served artifact after release because merge order is not deploy order, settle touched issues with evidence, and turn recurring friction into durable fixes.
+
+Claim source issues with `claimed by <branch>` once the branch exists, stopping if a competing live claim already owns the work; name branches `<type>/<issue>-<slug>` (or `<type>/<slug>`), commit conventionally, push after each commit, and place each issue-closing reference on its own line. Where multiple actors share one code-host account, read reviews by timestamp rather than author. Read [Git and GitHub gotchas](references/git-and-github.md) before parsing `gh api` output, changing workflows or required checks, pushing stacked branches, using Merge Queue, or verifying deployments.
