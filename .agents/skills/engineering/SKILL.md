@@ -1,16 +1,16 @@
 ---
 name: engineering
 description: >-
-  Pre-code direction gating, project inheritance, contract, data, and model
-  hygiene, behavioral verification, two-lens adversarial review, and shipping
-  changes cleanly. Applies alongside root AGENTS.md whenever building,
-  verifying, reviewing, opening or driving pull requests, merging, or confirming
-  live deployments.
+  Pre-code direction gating, project inheritance, contract, data, concurrency,
+  consistency, resilience, and model hygiene, behavioral verification, two-lens
+  adversarial review, and shipping changes cleanly. Applies alongside root
+  AGENTS.md whenever building, verifying, reviewing, opening or driving pull
+  requests, merging, or confirming live deployments.
 ---
 
 # Engineering
 
-Root `AGENTS.md` governs stack choices, subtraction, single-source schemas, error handling, linting, and build/merge hygiene. This skill adds what sits outside `AGENTS.md`: pre-code direction gating, project continuity, contract and runtime hygiene, behavioral verification, two-lens adversarial review, and shipping conduct.
+Root `AGENTS.md` governs stack choices, subtraction, single-source schemas, error handling, linting, and build/merge hygiene. This skill adds what sits outside `AGENTS.md`: pre-code direction gating, project continuity, contract, concurrency, consistency, and resilience hygiene, behavioral verification, two-lens adversarial review, and shipping conduct.
 
 ## Challenge direction and inherit the project
 
@@ -24,9 +24,20 @@ Keep telemetry separate from product data stores, honor tenant boundaries and em
 
 Route product model calls through the project's gateway, prove relied-on model behavior with a live call on the production route, and size compute by real unit economics.
 
+## Concurrency, consistency, and resilience
+
+Design concurrent, distributed, and stateful paths so every operation terminates cleanly, preserves ordering where correctness demands it, and isolates optional failures without violating root `AGENTS.md`.
+
+- **Liveness.** Pair every safety invariant with a liveness guarantee that valid work eventually completes or reaches an explicit terminal failure state, so no operation stalls in unbounded waits, infinite spinners, or stuck pending jobs. Propagate deadlines, cancellation signals, and bounded timeouts across every network, queue, and workflow hop, prevent starvation and livelock through fair scheduling and managed platform retries with jitter (never hand-rolled retry loops), and verify termination and recovery under slow links, restarts, and partial failures.
+- **Deadlock freedom.** Eliminate locks first through immutable data, single-owner actors, atomic conditional writes, and idempotent state transitions. Never hold database transactions, row locks, or mutexes across network calls, external I/O, or user input. When multi-resource locking is unavoidable, enforce one strict global acquisition order to break circular wait, keep critical sections minimal, set bounded lock and statement timeouts, and prevent pool or async deadlocks where a parent holds a connection, worker slot, or channel while awaiting a child competing for the same bounded pool.
+- **Linearizability.** Classify explicitly which state boundaries require linearizability (auth and permissions, billing and quotas, unique claims, state-machine transitions, and read-your-own-writes after mutations) and which read views tolerate bounded staleness or eventual consistency (search indexes, analytics, feeds). Never treat caches, read replicas, async webhooks, or multi-step read-modify-write sequences as linearizable; enforce linearizability at the authoritative store via single-statement atomic conditional updates, compare-and-swap, strict transactions, single-writer actors, or primary reads. Guard at-least-once, unordered deliveries (webhooks, queues, optimistic UI replies) with monotonic versions, fencing tokens, and live source-state checks so stale events never overwrite newer state, and reconcile client reads from authoritative write responses or session consistency tokens to preserve read-your-writes.
+- **Graceful degradation.** Isolate non-critical enrichments, optional integrations, and secondary panels behind narrow blast-radius boundaries so optional failures degrade cleanly to an explicit unavailable state without cascading into core flows. Stay strictly aligned with root `AGENTS.md`: never swallow unexpected errors, mask failed reads as empty data, or build shadow caches and secondary failover providers around managed services.
+
 ## Prove real behavior
 
-Wait on real observable events rather than arbitrary sleeps, and reproduce every bug with a failing check before fixing its root cause. Execute non-production checks in isolated development environments with isolated test browsers so expected failures never hit production telemetry or alerts. Prove behavior with live development-tier end-to-end and visual checks, never with sprawling post-hoc mocked or white-box unit and property suites. Never export private internals or alter production schemas and copy just to satisfy tests, never keep dead code alive through tests or manual dead-code entries, and keep static CI gates free of timing microbenchmarks and broken clean-checkout codegen order. When a generative check is genuinely warranted on pure domain invariants, verify non-vacuous input distributions, real shrinking, and deterministic replay.
+Wait on real observable events rather than arbitrary sleeps, and reproduce every bug with a failing check before fixing its root cause. Execute non-production checks in isolated development environments with isolated test browsers so expected failures never hit production telemetry or alerts. Prove behavior with live development-tier end-to-end and visual checks, never with sprawling post-hoc mocked or white-box unit and property suites. Never export private internals or alter production schemas and copy just to satisfy tests, never keep dead code alive through tests or manual dead-code entries, and keep static CI gates free of timing microbenchmarks and broken clean-checkout codegen order.
+
+Guard against vacuously true passes in tests, CI gates, authorization, and policy validation. Universal checks (`[].every`, `ALL`, loops over zero items) and implications (`if (x) assert(y)`) evaluate to true when the domain is empty or the precondition never fires. Require non-empty witnesses, executed branch counts, or expected match counts before asserting universal invariants, treat zero-file CI globs, empty permission lists, and filtered-out inputs as explicit failures unless emptiness is an intentionally modeled valid state, and prove every check fails when the invariant breaks (red before green, or counterexamples alongside positive cases). When a generative check is genuinely warranted on pure domain invariants, verify non-vacuous input distributions, real shrinking, and deterministic replay.
 
 Challenge every product change with one independent black-box edge-case round, proving each check catches regressions in CI and fixing genuine flaws in the application rather than weakening verification.
 
@@ -35,7 +46,7 @@ Challenge every product change with one independent black-box edge-case round, p
 Single-pass diff-only reviews miss wrong premises and unnecessary scope. Require two independent adversarial reviewers running models from a different company than the authoring model (or distinct providers when no authoring model is recorded), each reconsidering the change from first principles of root `AGENTS.md` and these skills:
 
 - **Lens 1 (Direction and Necessity):** Challenge whether the change is the right direction, whether it needs to be built at all, whether a paid service, native platform feature, static asset, or canonical module already covers 90%, whether it passes the Deletion Test, and whether it aligns with root `AGENTS.md` and these skills. Never assume a pull request should exist.
-- **Lens 2 (Deep Code and Invariants):** Audit every changed line and surrounding call site for correctness bugs, concurrency and transaction races, silent truncation, security and tenant boundary leaks, contract and schema drift, and convention violations.
+- **Lens 2 (Deep Code and Invariants):** Audit every changed line and surrounding call site for correctness bugs, liveness and deadlock hazards, linearizability and concurrency races, vacuously true guards or checks, silent truncation, security and tenant boundary leaks, contract and schema drift, and convention violations.
 
 Deliver one decisive review with grounded file-and-line evidence and zero rubber-stamping. Run both lenses in a single round per pull request: after their reports, whatever the verdict, fix or answer every finding and merge at a green head with no re-review and no new round for a redesign or base move, stating in the pull request description when a fix changes the design rather than patching it.
 
