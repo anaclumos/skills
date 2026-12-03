@@ -26,6 +26,21 @@ Preserve genuine external contracts and data compatibility while actively flaggi
 - **The Deletion Test.** Challenge every abstraction layer: if deleted and callers call the platform, SDK, or canonical module directly, does complexity disappear or spread? Keep only layers that encapsulate irreducible complexity.
 - **Cut runtime-fighting patterns.** Delete duplicate state, parallel booleans, runtime type branches replaceable by unions or schemas, sequential awaits of independent work, custom retry wrappers, broad catches or 200-OK swallowers that mask real failures and defeat managed retries, racy pre-run cleanup sweeps that hide resource leaks, database locks held across network calls, manual root task enumerations that bypass package DAGs, and effects that fight the runtime (such as a `useEffect` syncing derived state).
 
+## Minesweep modes and pruning rules
+
+Select the narrowest sweep mode that fits the ask, applying only edits the owner approves:
+
+- **Full mode:** Audits hand-rolled code, abstractions, slop patterns, and low-value tests (tests that assert mocks, restate the compiler, or belong on a cheaper tier).
+- **Diet mode:** Cuts hand-rolled code, wrappers, and needless abstractions while skipping slop patterns and test audits.
+- **Structure mode (read-only):** Produces at most two material simplifications per interface, persistent state, or lifecycle, each citing exact code and callers.
+
+Apply two hard pruning axioms:
+
+- **Every requirement is arbitrary:** Hand-shipped code replaceable by a popular maintained library is a finding even if that library is not yet installed or behaves slightly differently; record the exact behavior change so the owner can decide.
+- **No hand-shipped guards:** Deny-lists, allowlists, manual type-guard functions, manual shape checks, and defensive checks belong in schemas, maintained libraries, or the platform; delete guards that cannot fire.
+
+Treat mechanical grep hits as a floor, then judge on the code itself (fanning out by area on large scopes). Format each finding with four items: the code, its replacement, the ownership removed, and any behavior change. Do not flag shorter spellings, stylistic shape preferences, narrowing a declared union, hypothetical callers, or fixes that add indirection. Verify dead-code tool hints in every mode CI runs; `knip` computes redundant-entry hints in default mode, whereas under `--production` an entry's `!` suffix is what keeps a file counted.
+
 ## Issue mode by default
 
 Default to issue mode unless explicitly asked to edit code. Understand the real business, history, dependencies, state ownership, and `AGENTS.md` drift first, then group similar items into coherent, independently verifiable batches. File one overarching issue covering the overall convergence scope, batch order, and any pending product decisions, 10% scope cuts, or breaking migrations, and file each batch as a sub-issue under it. Stop after filing without changing the repository unless asked to execute.
