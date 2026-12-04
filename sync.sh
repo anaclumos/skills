@@ -19,7 +19,7 @@ while read -r dep || [ -n "$dep" ]; do
   }
 done < "$tmp/repo/deps.txt"
 
-for skill in "$tmp/repo/.agents/skills"/*; do
+for skill in "$tmp/repo/skills"/*; do
   rm -rf "$tmp/deps/.agents/skills/$(basename "$skill")"
   cp -R "$skill" "$tmp/deps/.agents/skills/"
 done
