@@ -3,7 +3,7 @@ name: voice
 description: >-
   Human voice, anti-slop editing, marketing copy, explanatory and academic
   prose (tone constitution), technical docs, status reports, meeting recaps,
-  standups, and personal or workplace writing.
+  standups, Slack and email messages, and personal or workplace writing.
 ---
 
 # Voice
@@ -14,6 +14,7 @@ Good prose delivers truth on the first reading with precision, economy, and the 
 
 - **Personal text** is done only when the owner would leave it untouched. Match the medium: casual direct first person with contractions in notes and essays, short bullets in concept notes, faithful register when adapting existing text, and daily notes left untouched. Preserve every fact, number, hedge, quote, link, code span, and chosen phrasing intact; never invent idioms, humor, or swearing; draft whole instead of stitching fragments; apply any owner correction pattern across the entire piece.
 - **Writing for the owner:** Write blunt, plain, one-fact English, whatever language he uses, without unexplained IDs, abbreviations, or codenames. Make each decision decidable from the post alone. If corrected, apologize plainly and fix it without praise openers.
+- **Slack and email messages:** Keep them short and direct to the point, the way a person would write them, and never include specific links or code blocks unless requested.
 - **Reports, docs, and correspondence:** Write status pages for a fresh reader; keep shared and executive reports at factual outcome altitude without unsolicited advice or local machine details; prove QA or search results with visual captures over raw dumps; keep standups to big-picture yesterday and today bullets. Open pull request descriptions with rationale before changes, use real Markdown headings, and state only observed figures and verification outcomes. Give each technical doc one clear mode (tutorial, how-to, reference, or explanation) with real symbol and command names. Keep public posts high-level and outside messages light and appreciative without proof dumps. Edit shared rich docs via targeted replacement, ground meeting recaps strictly in verbatim transcripts rather than AI summaries, and limit daily action lists to items truly waiting on the owner while naming skipped sources.
 
 ## Anti-slop discipline
