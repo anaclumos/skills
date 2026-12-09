@@ -1,6 +1,6 @@
 # Skills
 
-This repository holds root `AGENTS.md` and the skills in [skills/](./skills).
+This repository holds the skills in [skills/](./skills) and a root `AGENTS.md` that points to them.
 
 ## Install with GitHub CLI
 

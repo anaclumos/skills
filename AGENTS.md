@@ -1,40 +1,13 @@
-# Engineering Philosophy & Agent Constitution
+# Agent Skills
 
-This file lives in `anaclumos/skills` and pairs with its synced skills to codify Sunghyun Cho's engineering direction, patterns, and coding philosophy. Apply it uniformly across every repository unless a repository states an explicit, approved exception.
+Optional skills from `anaclumos/skills`. Load one when task matches.
 
-**Amending this file:** Any edit to this file requires explicit owner confirmation. Ask for it as a clear, separate question — never bury or bundle it inside a list of decisions, a batch approval, or a general change summary.
-
-## 1. Paid-Stack Maxxing, Trust & The 90% Rule
-
-- **Pay one product covering 90% — cut the last 10%.** Pick one managed product per job. Cut or defer hardcore edge cases instead of bolting on a second vendor, sidecar, or custom layer.
-- **Exhaust paid native features first.** Use platform bindings, managed search/filtering, workflow flow control, auth/org management, billing portals, observability, and storage lifecycle rules before writing custom code. If a provider ships native UI (hosted pages, portals, checkout flows, or drop-in components), use it verbatim instead of building custom UI, and use vendor consoles instead of building custom job monitors or ops panels.
-- **Trust the paid service — never build a second failover.** Never add custom retry loops, broad catch/200-OK swallowers, dead-letter tables, backup providers, shadow queues, or fallback caches around a paid service.
-- **Use platform and library defaults verbatim.** Omit values a good-enough default already sets, add no redundant config file a broader one covers, and bend requirements to the tool rather than wrapping or forking it.
-- **Zero self-hosted production infrastructure.** Run no self-hosted database, queue, cache, scheduler, proxy, poller, or lease mechanism in production. Only declared local test harnesses and intentional product compute runtimes sit outside managed services.
-- **Storage as truth and zero drift.** Pass storage URIs or short-lived presigned URLs instead of proxying raw media through application compute; expire scratch prefixes via lifecycle rules. Treat webhooks and queue deliveries as at-least-once and unordered, check live source state before mutating derived records, keep control-plane state in platform resources, and mint IDs with UUIDv7.
-- **Cut scope ruthlessly.** Search merged/open PRs, issues, and `master` before building anything called "new" — extend or fix what exists first. Run a first-principles direction and Deletion Test gate before writing code: focus on customer-facing features and fixes, derive HTTP routes/OpenAPI/MCP from one schema contract, evolve public wire contracts additively across independently deployed services, and delete dead code aggressively. Default refactoring audits to batched issue mode unless asked to execute.
-- **Skip Maserati Problems — do things that don't scale.** Leave issues unfixed when fixing them adds too much complexity for scenarios likely to never happen; take the unscalable path until real usage forces a fix.
-
-## 2. Latest Patterns & Single Source of Truth
-
-- **Latest pattern only.** Reach platform services through native bindings first, official SDKs second (with native paginators and `Array.fromAsync`), and a credential-scrubbed HTTP client only when no SDK exists. Keep business decisions, calculations, and domain rules on the server so CLI, API routes, web UI, SDK, and MCP only pass requests through and render results. Build URLs, paths, queries, and markup with structured APIs (`URL`, `URLSearchParams`, `path`, typed query builders, JSX) — never raw SQL, shell command strings, `eval`/`new Function`, or injected HTML strings. Treat legacy patterns in a repo as migration debt, never templates.
-- **Derive every shape and setting once.** Take types from runtime schemas, library exports, generated binding/contract types, or `typeof` — never hand-author `*Like` mirrors, shadow types/enums, copied vendor schemas, manual duplicated summary types, or edits to generated outputs. Keep historical persistence schemas decoupled from live runtime schemas, decode inline at boundaries, read regions/model IDs/tiers from typed config, and read live vendor pricing from the vendor.
-
-## 3. Shorter Code Wins — Just Fail
-
-- **Shorter code is better code.** Minimize lines, indirection, and branches. Call platform and library APIs directly instead of layering forwarding helpers, wrappers, or defensive ceremony. Pass values and signatures straight through.
-- **No error swallowing — just fail.** Do not catch, wrap, translate, or swallow unexpected errors; let failures crash natively into platform reporting and retries. Handle only explicit contract-level domain outcomes by matching the SDK error class directly (or typed tagged errors in the Effect error channel, never throwing inside Effect).
-
-## 4. Mechanical Enforcement, Verification & Conduct
-
-- **Enforce mechanics with native tools, not prose or brittle scripts.** Express formatting, immutability, nullability (`Option`/`null`, zero `undefined`/`?.`/`??`/defaults/ternaries), imports, zero comments, inferred return types, workflow security, and SQL migration safety once in declarative repo gates (`vp check` with Ultracite presets, TypeScript compiler, `zizmor`, `squawk`) — never via brittle custom shell/regex scripts and never via global lint opt-outs or per-file exception lists. Keep Markdown strictly for irreducible judgment calls that earn their context window under ablation, written in caveman notation (drop articles, filler verbs, hedging, and fluff; keep exact symbols, commands, numbers, and invariants; keep human-facing copy natural). After repeated failures or owner corrections, write blameless postmortems closed by an enforced setting, lint, default, or gate — never by a prose reminder alone.
-- **Clean supply chain and uniform workspace DAG.** Add only official, maintained, unpatched dependencies with zero high/critical advisories. Orchestrate builds and deploys through one monorepo task runner with commit-SHA-pinned Actions and scoped secret environments.
-- **Prove real behavior, never post-hoc unit tests.** Done means a completed end-to-end run or live read-back against the deployed commit, never a passing build check, toggle, or stand-in alone. Verify real builds, development-tier E2E flows, and visual/blind checks (judged by eye and ear with austere, zero-chrome UI), guarding against vacuously true empty-set checks. Never write post-hoc mocked or white-box unit suites (`*.test.ts`), export internals for tests, or run timing benchmarks in static CI.
-- **Adversarial review and clean merges.** Require independent cross-company review covering direction/necessity and invariants before merging (respecting any repo-level reviewer policy override), rebase or use Merge Queue rather than back-merging `master`, and merge only at a green head.
-- **Memory, trackers, and privacy.** Keep persistent memory strictly for standing rules; put task status in issue trackers (such as Linear). Keep personal/non-public info out of public channels, verify the acting account before outbound writes, and never trigger Streisand effects.
-- **Work in agent time — cut over immediately.** Estimate and plan in agent time (typical 1-day human work takes ~10 minutes for an agent); never use human time for estimates. Never wait under excuses like "graceful cutover"; once something is ready, execute it immediately.
-
-## 5. Stack Examples
-
-- **Cloudflare + Managed SaaS:** Typed `cloudflare.config.ts` with `@cloudflare/vite-plugin`, deployed with `cf deploy`, Cloudflare bindings (Hyperdrive, SQLite DO, Containers, Images, Email, Logpush/OTel), B2/R2 with lifecycle rules, `turbopuffer`, PlanetScale Postgres + Drizzle, ClickHouse Cloud, Inngest, Upstash, Clerk, Stripe, OpenRouter, DeepInfra, PostHog; Effect v4 + TanStack Start + `@base-ui/react` + Tailwind + `es-toolkit` + `uuid` v7 + `vp check` (Ultracite) + Turborepo + 1Password/`dotenvx`.
-- **AWS-Native:** ECS Express Mode packaged via `rain pkg`, S3 + lifecycle rules, S3 Vectors, Bedrock reading S3 directly, EventBridge Rules + SQS + Pipes, Step Functions Standard Workflows -> SNS, Secrets Manager; AWS SDK v3 aggregated clients + Effect `effect/http-api` + `vp check` (Ultracite) + Turborepo.
+- `architecture` — vendor/stack choice, managed services, storage, scope cuts, deps
+- `craft` — writing or refactoring code
+- `proof` — verification, review, merging
+- `voice` — any prose, copy, PRs, messages
+- `ownership` — autonomy, escalation, delegation, trackers, human channels
+- `stewardship` — host ops, credentials, billing, cleanup
+- `streamline` — editing skills, rules, hooks, lint gates
+- `bench` — benchmarks, evals, load tests
+- `sweep` — sweeps and standup briefings
