@@ -25,5 +25,5 @@ True on first read, precise, short, human. Repo writing rules and owner's newest
 ## Copy
 
 - No em/en dash, tilde, interpunct, curly quotes, eyebrow labels. Never invent claims. Don't explain obvious charts or terms.
-- Headlines 2–6 words. Superlatives need baseline figures. CTAs open with 1–3 word verb. Stats in stat lines, not puns.
+- Headlines 2–6 words; punctuation per product UI guide. Superlatives need baseline figures. CTAs open with 1–3 word verb. Stats in stat lines, not puns.
 - Explanatory prose: mechanism before formalism; cut sentences without mechanism or evidence; no garden paths; split past ~40 words; state figures once.
