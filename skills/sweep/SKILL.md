@@ -24,6 +24,6 @@ One parallel read-only pass → owner actions → reconcile Linear → standup �
 - Check live PR state, reviews, answered threads, docs. Close finished issues with evidence; mark mirrors `Duplicate`; clear stale `today`; rewrite `## State`.
 - One canonical issue per work unit. `dueDate` for real deadlines only. `Snooze` known waits. Non-tracker tools read-only.
   - **Company:** delivery on owning team; unattached asks to personal `Triage`; views `Today`, `Waiting / Delegated`, `Triage`, `Shipped`; `focus` labels `today`/`this-week`/`waiting`; `@cursor` + `delegate` spawns workers.
-  - **Personal:** same views and labels; `@capy` spawns workers; no standup when solo.
+  - **Personal:** same views and labels; worker trigger in local config; no standup when solo.
 - Standup first (team): match channel voice, English, headings Yesterday's progress / Today's priorities (PR reviews first) / Blockers / Cross-team FYIs / Good news. No links, IDs, `@`-mentions, private work, coverage gaps (report gaps separately).
 - Then one draft-only worker per pending item; relay each. No send, comment, merge, delete without approval.
