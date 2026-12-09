@@ -1,6 +1,6 @@
 ---
 name: ownership
-description: End-to-end autonomy, magic ship, browser work, escalation, delegation, trackers, memory, email, team chat.
+description: End-to-end autonomy, browser work, escalation, delegation, trackers, memory, email, team chat.
 ---
 
 # Ownership
