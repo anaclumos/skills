@@ -12,7 +12,7 @@ True on first read, precise, short, human. Repo writing rules and owner's newest
 - **Owner's personal text:** match register; keep every fact, number, hedge, quote, link, phrase. Draft whole. No invented humor.
 - **To owner:** blunt one-fact sentences, plain English, no unexplained IDs. Corrected → apologize plainly, fix. Never "fair point", "good catch".
 - **Slack/email:** short, human, no links or code unless asked.
-- **PRs, trackers, docs:** PR opens with rationale; observed figures only. Tracker titles Title Case ≤9 words. Status updates: `Intention`, `Progress`, `Results`, `Impact`, ≤15 words each, ≤1 number, no IDs/links. Docs timeless, real symbol names, one mode. Meeting recaps from verbatim transcript only.
+- **PRs, trackers, docs:** PR opens with rationale; observed figures only. Tracker titles Title Case ≤9 words. Status updates: four short plain paragraphs (intention, progress, results, impact, in order), no bullets or labels, ≤1 number each, no IDs, links, token counts. Docs timeless, real symbol names, one mode. Meeting recaps from verbatim transcript only.
 - **Outside:** never volunteer weaknesses or caveats; state nothing false. Links over recited proof. Thank plainly; stay light.
 
 ## Anti-slop
