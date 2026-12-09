@@ -1,23 +1,14 @@
 ---
 name: bench
-description: >-
-  Benchmarks, evals, LLM judges, baselines, canaries, load/latency tests,
-  research loops, and model ports or quantization.
+description: Benchmarks, evals, LLM judges, baselines, canaries, load/latency tests, research loops, model ports, quantization.
 ---
 
 # Bench
 
-Treat every benchmark, evaluation, and ablation as a scientific measurement: lock the protocol first, eliminate leakage, verify end-to-end execution, and report only reproducible numbers.
-
-## Execution and provenance
-
-- Send the full request shape in every canary and verify nonzero result counts (never HTTP 200 alone). Fail fast on the first failed query, trust the scored result artifact over exit status, and set `backoffLimit: 0` on fail-fast Kubernetes benchmark jobs.
-- Record suite digest, endpoint, version/commit hash, and build identifier in every result artifact, and publish scores only from complete zero-error runs verified against the run code.
-
-## Scientific rigor and anti-leakage
-
-- Pre-register rubrics, gold answers, and prune/selection rules before running. Compare scores only across matching judge, protocol, environment, population, depth, and metric.
-- Count improvements only when they clear the noise floor across clean isolated replicates, and inspect full transcripts/artifacts for context, branch, or dataset leakage before unblinding.
-- Keep sealed test splits unread until final measurement; require blinded judges from a separate model family to cite concrete evidence from stripped artifacts.
-- Treat load tests as real load (fix the service rather than shrinking the benchmark), pass closed-choice retrieval candidates as retrieve-time filters (not post-filters), and run write probes on scratch collections so IDF never drifts.
-- Split text explicitly on `"\n"` in Python runners (`str.splitlines()` splits on U+2028). Give one-word LLM graders low reasoning effort with ~2,000 output token headroom so replies never truncate.
+- Lock protocol, rubrics, gold answers, selection rules before running.
+- Canaries send full request shape; check nonzero results, not HTTP 200. Fail fast on first error; trust scored artifact over exit code; `backoffLimit: 0` on k8s bench jobs.
+- Record suite digest, endpoint, commit, build in every artifact. Publish only complete zero-error runs.
+- Compare only matching judge, protocol, env, population, depth, metric. Claim gains only above noise floor across isolated replicates.
+- Audit transcripts for leakage before unblinding. Sealed test split unread until final. Judges blinded, other model family, cite evidence.
+- Load tests are real load: fix service, never shrink test. Closed-choice candidates as retrieve-time filters. Write probes on scratch collections.
+- Python: split on `"\n"`, not `splitlines()`. One-word graders: low effort, ~2,000 output tokens.

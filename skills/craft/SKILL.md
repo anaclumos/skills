@@ -1,32 +1,15 @@
 ---
 name: craft
-description: >-
-  Writing or refactoring code: latest patterns, SDK and binding use, server-side
-  logic, structured URL/query/markup builders, derived types, short code, error handling.
+description: Writing or refactoring code. SDK use, server-side logic, structured builders, derived types, short code, error handling.
 ---
 
 # Craft
 
-Latest pattern, one source of truth, shortest code, fail loudly.
-
-## Latest pattern only
-
-- Reach platform services via native bindings first, official SDKs second (native paginators, `Array.fromAsync`), credential-scrubbed HTTP client only when no SDK exists.
-- Business decisions, calculations, domain rules live on server. CLI, API routes, web UI, SDK, MCP only pass requests through and render results.
-- Build URLs, paths, queries, markup with structured APIs (`URL`, `URLSearchParams`, `path`, typed query builders, JSX). Never raw SQL, shell command strings, `eval`/`new Function`, injected HTML strings.
-- Legacy patterns in repo = migration debt, never templates.
-
-## Derive every shape once
-
-- Types from runtime schemas, library exports, generated binding/contract types, or `typeof`. Never hand-author `*Like` mirrors, shadow types/enums, copied vendor schemas, duplicated summary types, or edit generated outputs.
-- Historical persistence schemas decoupled from live runtime schemas; decode inline at boundaries.
-- Regions/model IDs/tiers from typed config. Live vendor pricing from vendor.
-
-## Shorter code wins
-
-- Minimize lines, indirection, branches. Call platform/library APIs directly; no forwarding helpers, wrappers, defensive ceremony. Pass values and signatures straight through.
-
-## Just fail
-
-- Never catch, wrap, translate, or swallow unexpected errors; let failures crash natively into platform reporting and retries.
-- Handle only explicit contract-level domain outcomes by matching SDK error class directly, or typed tagged errors in Effect error channel (never throw inside Effect).
+- Native bindings > official SDK (native paginators, `Array.fromAsync`) > scrubbed HTTP client.
+- Domain logic on server; CLI, routes, UI, SDK, MCP only pass through and render.
+- Structured builders only (`URL`, `URLSearchParams`, `path`, typed query builders, JSX). Never raw SQL, shell strings, `eval`/`new Function`, HTML strings.
+- Legacy repo patterns = debt, not templates.
+- Types from schemas, library exports, generated types, `typeof`. No `*Like` mirrors, shadow types, copied vendor schemas, edited generated output.
+- Persistence schemas decoupled from runtime schemas; decode at boundaries. Regions/models/tiers from typed config; pricing from vendor.
+- Fewest lines, branches, indirection. No forwarding helpers or wrappers.
+- Never catch unexpected errors; crash. Handle only contract outcomes by SDK error class or Effect tagged errors (never throw in Effect).
