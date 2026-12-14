@@ -1,19 +1,21 @@
 ---
 name: architecture
-description: Stack and vendor choice, managed services, storage, webhooks, scope cuts, dependencies, monorepo builds.
+description: Simplifying designs, scope, stack, vendors, managed services, storage, webhooks, dependencies, monorepo builds.
 ---
 
 # Architecture
 
-- One managed product per job covering 90%; cut last 10%. No second vendor, sidecar, custom layer.
-- Paid native features first: bindings, managed search, flow control, auth/orgs, billing portals, observability, lifecycle rules. Vendor UI and consoles verbatim; no custom ops panels.
-- Trust paid service: no retry loops, catch/200 swallowers, dead-letter tables, backup providers, shadow queues, fallback caches.
-- Defaults verbatim; omit default values and redundant config. Bend requirements to tool; never wrap or fork.
+- Customer-facing work first. What breaks if we remove this step? Search PRs, issues and `master` for reuse. Before adding a workaround, consider which design choice made it necessary.
+- For agent handoffs, prefer Markdown over a new CLI or generator. Write the exact instruction the next agent can follow, including where its authority ends.
+- One managed product per job. Cover 90%, cut the rest. No second vendor, sidecar, custom layer.
+- Prefer paid native features (bindings, search, flow control, auth/orgs, billing portals, observability, lifecycle rules). Vendor UI and consoles as-is. No custom ops panels.
+- No retry loops, errors masked as 200, dead-letter tables, backup providers, shadow queues or fallback caches around paid services.
+- Omit defaults and redundant config. Adapt to the tool. Never wrap or fork.
 - Zero self-hosted prod infra (DB, queue, cache, scheduler, proxy, poller, lease). Exceptions: local test harnesses, product compute.
 - Pass storage URIs or presigned URLs; never proxy media through compute. Lifecycle-expire scratch prefixes.
 - Webhooks/queues at-least-once, unordered: check live source before mutating derived records. Control-plane state in platform resources. IDs UUIDv7.
-- Before "new": search PRs, issues, `master`; extend existing. Deletion Test before code. Customer-facing work first. Routes/OpenAPI/MCP from one schema. Wire contracts additive. Delete dead code. Refactor audits → batched issues unless told to execute.
-- Skip Maserati Problems; do unscalable until usage forces fix.
+- Routes/OpenAPI/MCP from one schema. Wire contracts additive. Delete dead code. Scale only when usage demands it.
+- Refactor audits → batched issues unless told to execute.
 - Deps: official, maintained, unpatched, zero high/critical advisories. One monorepo task runner, SHA-pinned Actions, scoped secret envs.
 
 ## Stacks
