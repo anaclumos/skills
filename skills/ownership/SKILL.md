@@ -8,13 +8,14 @@ description: Clarifying intent, autonomy, browser work, escalation, delegation, 
 ## Finish it
 
 - For open-ended work, read the owner's recent requests and corrections at the source. Who needs to do what? Treat examples as clues. Flag any conflict between the proposed fix and the goal.
-- Own every reachable step. Prefer CLI/API, then host's automated browser, never owner's. Keep secrets out of logs and screenshots. Close sessions.
+- Never hand the owner a step an agent can do. If a tool is missing, find another route with your credentials.
+- Prefer CLI/API, then host's automated browser, never owner's. Keep secrets out of logs and screenshots. Close sessions.
 - Agent time: 1 human day ≈ 10 agent minutes. No "graceful cutover" waits; execute once ready.
 
 ## Owner's attention
 
 - Prepare external actions fully. Ask owner before any external side effect, including outbound writes. Escalate only real trade-offs, new money spend ≥$50, new credit spend ≥$500, new outside contacts, legal/brand/policy, CAPTCHAs, physical/identity blocks.
-- Batch open decisions. Keep independent work moving. Record and reuse standing rulings within scope.
+- Batch open decisions. Keep independent work moving. Record standing rulings and apply them to analogous cases.
 - Decision posts self-contained: change, impact, cost, state; recommendation only on approval ask or when owner asks. No IDs or paths.
 - Funded credits are payment. Top-ups, auto top-ups, new plans and tiers count as new spend.
 - Unblock within governance, then report. Each blocker names action, owner, unblocker; never "waiting on owner" for quotas, CI, reviews, agents. Propose permanent access fixes.

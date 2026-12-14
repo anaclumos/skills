@@ -1,6 +1,6 @@
 ---
 name: proof
-description: Verifying outcomes, end-to-end tests, rewrites, UI and document review, code review, merging.
+description: Defining done, test policy, end-to-end verification, rewrites, UI and document review, code review, merging.
 ---
 
 # Proof
@@ -10,6 +10,7 @@ description: Verifying outcomes, end-to-end tests, rewrites, UI and document rev
 - Prove one real case end to end. For rollouts, test one representative group in full before expanding. Include known failures. Reject empty passes.
 - Check raw results against the source. Reconcile totals. State what remains unverified.
 - Start cold. Try the main action at real screen sizes. Read docs as the person making the decision.
-- Verify real builds, dev-tier E2E, visual and blind checks on austere UI. Done = E2E run or live read-back on deployed commit.
+- Verify real builds, dev-tier E2E, visual and blind checks on austere UI.
+- Done = E2E run or live read-back on deployed commit. Build pass, toggle, stand-in ≠ done.
 - No post-hoc mocked/white-box `*.test.ts`, no exported internals, no timing benchmarks in CI.
 - Merge needs independent cross-company review of direction and invariants (repo policy overrides). Rebase or Merge Queue; never back-merge `master`. Merge only green head.
