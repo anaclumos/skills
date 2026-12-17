@@ -7,8 +7,10 @@ description: Simplifying designs, scope, stack, vendors, managed services, stora
 
 - Customer-facing work first. What breaks if we remove this step? Search PRs, issues and `master` for reuse. Before adding a workaround, consider which design choice made it necessary.
 - For agent handoffs, prefer Markdown over a new CLI or generator. Write the exact instruction the next agent can follow, including where its authority ends.
-- One managed product per job. Cover 90%, cut the rest. No second vendor, sidecar, custom layer.
-- Prefer paid native features (bindings, search, flow control, auth/orgs, billing portals, observability, lifecycle rules). Vendor UI and consoles as-is. No custom ops panels.
+- Pareto principle: cover the 80% of common use cases that take 20% of effort/LOC; cut the 80% of custom wiring for the last 20%.
+- OOTB-maxxing (out-of-the-box): exhaust built-in features of libraries, frameworks, paid services, and SaaS first (bindings, search, flow control, auth/orgs, billing portals, observability, lifecycle rules). Vendor UI and consoles as-is. No custom ops panels.
+- Frontier-maxxing: ruthlessly drop older version and OS support when newer releases win on Pareto or OOTB. Bump libraries to latest when native features replace custom code; raise OS floors when a newer SDK solves the problem directly.
+- One managed product per job.
 - No retry loops, errors masked as 200, dead-letter tables, backup providers, shadow queues or fallback caches around paid services.
 - Omit defaults and redundant config. Adapt to the tool. Never wrap or fork.
 - Zero self-hosted prod infra (DB, queue, cache, scheduler, proxy, poller, lease). Exceptions: local test harnesses, product compute.
