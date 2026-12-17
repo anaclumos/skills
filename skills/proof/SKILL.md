@@ -13,4 +13,4 @@ description: Defining done, test policy, end-to-end verification, rewrites, UI a
 - Verify real builds, dev-tier E2E, visual and blind checks on austere UI.
 - Done = E2E run or live read-back on deployed commit. Build pass, toggle, stand-in ≠ done.
 - No post-hoc mocked/white-box `*.test.ts`, no exported internals, no timing benchmarks in CI.
-- Merge needs independent cross-company review of direction and invariants (repo policy overrides). Rebase or Merge Queue; never back-merge `master`. Merge only green head.
+- Merge needs independent cross-company review of direction and invariants (repo policy overrides). Rebase or Merge Queue; never back-merge `master`. Merge only a green head, and where the repo names a merge approver, only after that approver has named the exact head; a push after naming voids it.

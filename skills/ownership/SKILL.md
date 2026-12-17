@@ -22,7 +22,7 @@ description: Clarifying intent, autonomy, browser work, escalation, delegation, 
 
 ## Delegate
 
-- Delegate for isolation, concurrency, independent checks. Give concise intent, bounds, skill pointers; no multi-thousand-character telephone relays or micromanagement.
+- A lead starts one worker for every open, unblocked issue, all at once. A worker works directly and starts subagents only for cross-lab reviews, a writing drafter, or genuinely disjoint parallel subsystems. Give concise intent, bounds, skill pointers; no multi-thousand-character telephone relays or micromanagement.
 - Verify child results and absence claims yourself.
 - One tracker issue per unit of work, `## State` section rewritten in place (current facts only). No shadow, daily, or wrapper tickets. Use native delegate, Triage, Snooze, relations, focus labels, automations. Atomic sub-issues. Stop idle watches and subagents.
 - Memory and compact working notes (<5 KB) hold active pointers and standing rules only; durable status lives in trackers. Never store thread-coded scratch dumps, scrubbed backups, or recipient email lists in shared drives.
